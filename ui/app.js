@@ -67,7 +67,6 @@ function bindEvents() {
   document.getElementById('brandHome').addEventListener('click', () => switchTab('home'));
   document.getElementById('btnBackHome').addEventListener('click', () => switchTab('home'));
   document.getElementById('btnBackToCustomers').addEventListener('click', () => switchTab('customers'));
-  document.getElementById('btnGlobalRefresh').addEventListener('click', () => refreshCurrentTab(true));
 
   document.querySelectorAll('.home-card[data-goto]').forEach(card => {
     card.addEventListener('click', () => switchTab(card.dataset.goto));
@@ -85,8 +84,6 @@ function bindEvents() {
   document.getElementById('btnPrintCutlist').addEventListener('click', () => window.print());
 
   // Customers
-  document.getElementById('btnRefreshCustomers').addEventListener('click', () => loadCustomers(true));
-  document.getElementById('btnRefreshDetail').addEventListener('click', () => openCustomerDetail(currentCustomerId, true));
   document.getElementById('btnOpenCustModal').addEventListener('click', () => { hideErr('errCustomer'); toggleModal('modalCustomer', true); });
   document.getElementById('btnOpenOrderModal').addEventListener('click', () => { hideErr('errOrder'); toggleModal('modalOrder', true); });
   document.getElementById('btnOpenPayModal').addEventListener('click', () => { hideErr('errPayment'); toggleModal('modalPayment', true); });
@@ -106,7 +103,6 @@ function bindEvents() {
   document.getElementById('ordUnit').addEventListener('input', calcOrderTotal);
 
   // Budget
-  document.getElementById('btnRefreshBudget').addEventListener('click', () => loadBudget(true));
   document.getElementById('budgetMonth').addEventListener('change', () => loadBudget());
   document.getElementById('btnOpenTxModal').addEventListener('click', () => openTxModal(null));
 
