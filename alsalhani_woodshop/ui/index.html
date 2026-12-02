@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معمل الصالحاني — إدارة المعمل وتقطيع الألواح</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- شاشة الترحيب التفاعلية باللوغو -->
+  <div id="splashScreen" class="splash-screen no-print">
+    <div class="splash-inner">
+      <div class="splash-ring">
+        <img src="logo.jpg" alt="شعار معمل الصالحاني" class="splash-logo">
+      </div>
+      <h1 class="splash-title">معمل الصالحاني</h1>
+      <p class="splash-sub">إدارة المعمل · الفواتير · تقطيع الألواح</p>
+    </div>
+  </div>
+
+  <!-- شريط علوي نظيف وبسيط متوافق مع اللوغو -->
+  <header class="topbar no-print">
+    <div class="brand" id="brandHome" title="العودة للرئيسية">
+      <img src="logo.jpg" alt="شعار الصالحاني" class="brand-logo">
+      <div class="brand-text">
+        <span id="headerWorkshopName">معمل الصالحاني</span>
+        <small id="topbarSectionTitle" class="topbar-sub"></small>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnGlobalRefresh" class="btn btn-ghost btn-sm" type="button" title="تحديث البيانات">↻ تحديث</button>
+      <button id="btnBackHome" class="btn btn-gold-outline btn-sm hidden" type="button">→ الرئيسية</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== 0. الصفحة الرئيسية ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="card home-hero">
+        <div class="hero-brand">
+          <img src="logo.jpg" alt="معمل الصالحاني" class="hero-logo">
+          <div>
+            <h1 id="homeTitle">معمل الصالحاني</h1>
+            <p class="muted">نظام إدارة الطلبات والفواتير والميزانية وتقطيع الألواح</p>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span class="pill-badge" id="homeDateLabel"></span>
+          <span class="pill-badge gold-pill" id="homeRateBadge"></span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">صافي الشهر ($)</span>
+          <strong class="kpi-value" id="hNetUSD">$0.00</strong>
+          <small class="syp-eq" id="hNetUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">ذمم الزبائن ($)</span>
+          <strong class="kpi-value text-gold" id="hCustBalUSD">$0.00</strong>
+          <small class="syp-eq" id="hCustBalUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">مداخيل الشهر ($)</span>
+          <strong class="kpi-value text-success" id="hIncUSD">$0.00</strong>
+          <small class="syp-eq" id="hIncUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">الطلبات النشطة</span>
+          <strong class="kpi-value" id="hActiveOrders">0</strong>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-card" data-goto="cutlist">
+          <div class="home-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="12"/></svg>
+          </div>
+          <h3>تقطيع الألواح</h3>
+          <p>حساب وتخطيط قص الألواح بالسنتيمتر مع تقدير النقص وسماكة المنشار وطباعة المخطط.</p>
+          <span class="home-card-action">فتح الأداة ←</span>
+        </div>
+
+        <div class="home-card" data-goto="customers">
+          <div class="home-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>الزبائن والفواتير</h3>
+          <p>عرض جميع الزبائن، إدارة الطلبات، تطبيق الحسم الاختياري، متابعة الدفعات الشهرية والطباعة.</p>
+          <span class="home-card-action">فتح الزبائن ←</span>
+        </div>
+
+        <div class="home-card" data-goto="budget">
+          <div class="home-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>الميزانية اليومية والشهرية</h3>
+          <p>تسجيل وتعديل المصاريف والمداخيل اليومية وحساب صافي اليوم والشهر تلقائياً.</p>
+          <span class="home-card-action">فتح الميزانية ←</span>
+        </div>
+
+        <div class="home-card" data-goto="settings">
+          <div class="home-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>الإعدادات والتحديث</h3>
+          <p>سعر الصرف، بيانات المعمل، النسخ الاحتياطي، وسحب التحديثات من GitHub.</p>
+          <span class="home-card-action">فتح الإعدادات ←</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. تقطيع الألواح CutList ==================== -->
+    <section id="tab-cutlist" class="tab-panel">
+      <div class="cutlist-layout">
+        <aside class="cutlist-sidebar no-print">
+          <div class="card">
+            <div class="card-header">
+              <h3>الألواح المتوفرة (سم)</h3>
+              <button class="btn btn-sm btn-outline" id="btnAddStock" type="button">+ لوح</button>
+            </div>
+            <div class="table-wrap">
+              <table class="mini-table" id="stockTable">
+                <thead>
+                  <tr><th>الطول (سم)</th><th>العرض (سم)</th><th>الكمية</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>القطع المطلوبة (سم)</h3>
+              <button class="btn btn-sm btn-outline" id="btnAddPart" type="button">+ قطعة</button>
+            </div>
+            <div class="table-wrap">
+              <table class="mini-table" id="partsTable">
+                <thead>
+                  <tr><th>الاسم</th><th>طول</th><th>عرض</th><th>عدد</th><th title="السماح بالتدوير 90°">تدوير</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>خيارات التقطيع</h3></div>
+            <div class="options-grid">
+              <label class="field">
+                <span>سماكة شفرة المنشار (Kerf مم)</span>
+                <input type="number" id="clKerf" value="3" min="0" max="20" step="0.5">
+              </label>
+              <label class="field">
+                <span>أولوية القص</span>
+                <select id="clDirection">
+                  <option value="optimal">الأمثل (أقل هدر)</option>
+                  <option value="length">تفضيل القص الطولي</option>
+                  <option value="width">تفضيل القص العرضي</option>
+                </select>
+              </label>
+              <label class="field checkbox-field">
+                <input type="checkbox" id="clRotate" checked>
+                <span>السماح بتدوير القطع 90°</span>
+              </label>
+            </div>
+            <div class="actions-row">
+              <button class="btn btn-primary flex-1" id="btnRunCutlist" type="button">احسب التقطيع</button>
+              <button class="btn btn-danger-outline" id="btnClearCutlist" type="button">مسح الكل (Clear)</button>
+            </div>
+            <div class="actions-row mt-8">
+              <input type="text" id="clProjectName" placeholder="اسم المشروع للحفظ..." class="input-sm">
+              <button class="btn btn-sm btn-outline" id="btnSaveCutlist" type="button">حفظ</button>
+              <button class="btn btn-sm btn-outline" id="btnPrintCutlist" type="button">طباعة</button>
+            </div>
+            <div class="saved-projects mt-12">
+              <div class="sub-label">مشاريع محفوظة:</div>
+              <div id="savedCutlists" class="chips-list"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="cutlist-workspace">
+          <div class="card summary-bar">
+            <div class="stat-item"><span class="stat-label">الألواح المستخدمة</span><strong class="stat-val" id="clSheetsUsed">0</strong></div>
+            <div class="stat-item"><span class="stat-label">المساحة المستغلة</span><strong class="stat-val text-success" id="clUsedArea">0%</strong></div>
+            <div class="stat-item"><span class="stat-label">نسبة الهدر</span><strong class="stat-val text-danger" id="clWastePct">0%</strong></div>
+            <div class="stat-item"><span class="stat-label">القصات / الطول</span><strong class="stat-val" id="clCutsInfo">0</strong></div>
+            <div class="stat-item"><span class="stat-label">القطع الموضوعة</span><strong class="stat-val" id="clPlacedCount">0 / 0</strong></div>
+          </div>
+
+          <div id="clShortageBox" class="card shortage-box hidden"></div>
+
+          <div id="clSheetsOutput" class="sheets-output">
+            <div class="card empty-state">أدخل أبعاد الألواح والقطع بالسنتيمتر ثم اضغط "احسب التقطيع".</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. قائمة الزبائن (كاملة بدون فلترة افتراضية) ==================== -->
+    <section id="tab-customers" class="tab-panel">
+      <div class="toolbar no-print">
+        <div class="toolbar-right">
+          <h2>جميع الزبائن</h2>
+          <input type="text" id="custSearch" placeholder="بحث بالاسم أو الهاتف..." class="search-input">
+          <select id="custMonthFilter" class="select-compact">
+            <option value="all" selected>كل الأشهر (عرض الجميع)</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline btn-sm" id="btnRefreshCustomers" type="button">↻ تحديث</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenCustModal" type="button">+ زبون جديد</button>
+        </div>
+      </div>
+
+      <div id="customersGrid" class="customers-grid"></div>
+    </section>
+
+    <!-- ==================== 2b. صفحة تفاصيل الزبون (مستقلة) ==================== -->
+    <section id="tab-customer-detail" class="tab-panel">
+      <div class="toolbar no-print">
+        <div class="toolbar-right">
+          <button class="btn btn-outline btn-sm" id="btnBackToCustomers" type="button">→ قائمة الزبائن</button>
+          <div>
+            <h2 id="cdName">اسم الزبون</h2>
+            <span class="muted" id="cdPhone"></span>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <select id="cdMonthFilter" class="select-compact">
+            <option value="all" selected>كامل الحساب</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="btnRefreshDetail" type="button">↻ تحديث</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenOrderModal" type="button">+ طلب جديد</button>
+          <button class="btn btn-outline btn-sm" id="btnOpenPayModal" type="button">+ تسجيل دفعة</button>
+          <button class="btn btn-gold-outline btn-sm" id="btnPrintInvoice" type="button">طباعة الفاتورة</button>
+          <button class="btn btn-danger-outline btn-sm" id="btnDelCustomer" type="button">حذف الزبون</button>
+        </div>
+      </div>
+
+      <!-- ترويسة الطباعة -->
+      <div class="print-only invoice-print-header">
+        <div class="print-brand">
+          <img src="logo.jpg" alt="شعار معمل الصالحاني" class="print-logo">
+          <div>
+            <h1 id="printWorkshopName">معمل الصالحاني</h1>
+            <p id="printWorkshopMeta"></p>
+          </div>
+        </div>
+        <div class="invoice-meta">
+          <div><strong>فاتورة / كشف حساب زبون</strong></div>
+          <div>الزبون: <span id="printCustName"></span></div>
+          <div>الفترة: <span id="printPeriod"></span></div>
+          <div>تاريخ الطباعة: <span id="printDate"></span></div>
+          <div>عدد الطلبات: <span id="printOrdersCount">0</span></div>
+        </div>
+      </div>
+
+      <!-- شريط المبلغ المطلوب الكامل والحسم الاختياري -->
+      <div class="card discount-bar no-print">
+        <div class="discount-controls">
+          <label class="inline-field">
+            <span>المبلغ المطلوب الكامل ($):</span>
+            <input type="number" id="cdAgreedTotal" min="0" step="0.01" placeholder="تلقائي من الطلبات">
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="cdDiscountEnabled">
+            <strong>تطبيق حسم؟</strong>
+          </label>
+          <label class="inline-field">
+            <span>النسبة (%):</span>
+            <input type="number" id="cdDiscountPercent" min="0" max="100" step="0.5" value="0">
+          </label>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnSaveDiscount" type="button">حفظ وتطبيق الحسم</button>
+      </div>
+
+      <!-- بطاقات الملخص المالي -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">إجمالي الطلبات ($)</span>
+          <strong class="kpi-value" id="cdSubUSD">$0.00</strong>
+          <small class="muted" id="cdDiscUSDLabel"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">الصافي بعد الحسم ($)</span>
+          <strong class="kpi-value text-gold" id="cdBilledUSD">$0.00</strong>
+          <small class="syp-eq" id="cdBilledUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">المدفوع ($)</span>
+          <strong class="kpi-value text-success" id="cdPaidUSD">$0.00</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">المتبقي ($)</span>
+          <strong class="kpi-value text-danger" id="cdBalUSD">$0.00</strong>
+          <small class="syp-eq" id="cdBalUSD_eq"></small>
+        </div>
+      </div>
+
+
+
+      <!-- جدول الطلبات -->
+      <div class="card mt-16">
+        <div class="card-header"><h3>الطلبات</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>التاريخ</th><th>الطلب / البيان</th><th>الخشب والأبعاد</th>
+                <th>الكمية</th><th>السعر الإفرادي</th><th>الإجمالي</th>
+                <th class="no-print">الحالة</th><th class="no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="cdOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- الدفعات + ملخص الدفعات حسب الشهر -->
+      <div class="detail-bottom-grid mt-16">
+        <div class="card">
+          <div class="card-header"><h3>الدفعات المقبوضة</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>التاريخ</th><th>المبلغ</th><th>ملاحظات</th><th class="no-print"></th></tr>
+              </thead>
+              <tbody id="cdPaymentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-header"><h3>ملخص الدفعات حسب الشهر</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>الشهر</th><th>عدد الدفعات</th><th>المدفوع ($)</th><th>المعادل (ل.س)</th></tr>
+              </thead>
+              <tbody id="cdMonthlyPaymentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. الميزانية اليومية والشهرية ==================== -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="toolbar no-print">
+        <div class="toolbar-right">
+          <h2>الميزانية اليومية والشهرية</h2>
+          <input type="month" id="budgetMonth" class="select-compact">
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline btn-sm" id="btnRefreshBudget" type="button">↻ تحديث</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenTxModal" type="button">+ إضافة حركة مالية</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">مداخيل الشهر ($)</span>
+          <strong class="kpi-value text-success" id="bIncUSD">$0.00</strong>
+          <small class="syp-eq" id="bIncUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">مصاريف الشهر ($)</span>
+          <strong class="kpi-value text-danger" id="bExpUSD">$0.00</strong>
+          <small class="syp-eq" id="bExpUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">الصافي ($)</span>
+          <strong class="kpi-value text-gold" id="bNetUSD">$0.00</strong>
+          <small class="syp-eq" id="bNetUSD_eq"></small>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">عدد حركات الشهر</span>
+          <strong class="kpi-value" id="bTxCount">0</strong>
+          <small class="muted">تشمل الدولار والليرة المحوّلة</small>
+        </div>
+      </div>
+
+      <div class="budget-grid mt-16">
+        <div class="card">
+          <div class="card-header"><h3>الملخص اليومي</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>اليوم</th><th>الدخل ($)</th><th>المصروف ($)</th><th>الصافي ($)</th></tr></thead>
+              <tbody id="bDailyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>سجل الحركات</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th></th></tr></thead>
+              <tbody id="bTxBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. الإعدادات والنسخ الاحتياطي وتحديث GitHub ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-header"><h3>بيانات معمل الصالحاني وسعر الصرف</h3></div>
+          <form id="formSettings" class="form-stack" novalidate>
+            <label class="field">
+              <span>اسم المعمل (أحرف فقط) *</span>
+              <input type="text" id="setWorkshopName" required>
+            </label>
+            <label class="field">
+              <span>رقم الهاتف (أرقام فقط)</span>
+              <input type="text" id="setWorkshopPhone" placeholder="مثال: 0933123456">
+            </label>
+            <label class="field">
+              <span>العنوان</span>
+              <input type="text" id="setWorkshopAddress">
+            </label>
+            <label class="field">
+              <span>سعر الصرف الحالي (1$ = ل.س) *</span>
+              <input type="number" id="setExchangeRate" step="100" min="1" required>
+            </label>
+            <label class="field">
+              <span>مظهر التطبيق (Theme)</span>
+              <select id="setTheme">
+                <option value="dark">الوضع الداكن (Dark Mode)</option>
+                <option value="light">الوضع الفاتح (Light Mode)</option>
+              </select>
+            </label>
+            <label class="field checkbox-field">
+              <input type="checkbox" id="setShowSyp" checked>
+              <span>إظهار المعادل بالليرة السورية تحت المبالغ</span>
+            </label>
+            <div id="errSettings" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+          </form>
+        </div>
+
+        <div class="settings-right-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>النسخ الاحتياطي لقاعدة البيانات</h3>
+              <button class="btn btn-primary btn-sm" id="btnCreateBackup" type="button">+ نسخة احتياطية</button>
+            </div>
+            <p class="muted mb-10">تُحفظ النسخ تلقائياً داخل مجلد <strong>backups</strong> بجانب التطبيق.</p>
+            <div id="backupsList" class="backups-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>التحديث المباشر عبر GitHub</h3>
+              <span class="pill-badge" id="localVersionBadge">الإصدار: محلي</span>
+            </div>
+            <p class="muted mb-10">اربط مستودع GitHub لسحب أي تعديلات أو صيانة جديدة بضغطة زر دون المساس بقاعدة البيانات.</p>
+            <div class="form-stack">
+              <div class="form-row">
+                <label class="field"><span>المستودع (username/repo)</span><input type="text" id="setGithubRepo" placeholder="user/alsalhani-woodshop"></label>
+                <label class="field"><span>الفرع (Branch)</span><input type="text" id="setGithubBranch" value="main"></label>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-outline btn-sm" id="btnCheckUpdate" type="button">فحص التحديثات</button>
+                <button class="btn btn-primary btn-sm" id="btnApplyUpdate" type="button">تحديث التطبيق الآن</button>
+              </div>
+              <div id="githubStatus" class="muted"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+  <div id="modalCustomer" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header"><h3>إضافة زبون جديد</h3><button class="close-btn" data-close="modalCustomer" type="button">×</button></div>
+      <form id="formCustomer" class="form-stack" novalidate>
+        <label class="field"><span>اسم الزبون (أحرف فقط) *</span><input type="text" id="newCustName" required placeholder="مثال: أحمد الصالح"></label>
+        <label class="field"><span>رقم الهاتف (أرقام فقط)</span><input type="text" id="newCustPhone" placeholder="مثال: 0944112233"></label>
+        <label class="field"><span>العنوان</span><input type="text" id="newCustAddress"></label>
+        <label class="field"><span>المبلغ المطلوب الكامل ($) — اختياري</span><input type="number" id="newCustAgreed" min="0" step="0.01" placeholder="مثال: 1000 (أو اتركه فارغاً ليُحسب من الطلبات)"></label>
+        <div id="errCustomer" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary">حفظ الزبون</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalOrder" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header"><h3>إضافة طلب جديد</h3><button class="close-btn" data-close="modalOrder" type="button">×</button></div>
+      <form id="formOrder" class="form-stack" novalidate>
+        <label class="field"><span>وصف الطلب *</span><input type="text" id="ordTitle" required placeholder="مثال: خزانة مطبخ MDF"></label>
+        <div class="form-row">
+          <label class="field"><span>نوع الخشب</span><input type="text" id="ordWood"></label>
+          <label class="field"><span>الأبعاد (سم)</span><input type="text" id="ordDim" placeholder="220×180"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>الكمية (رقم) *</span><input type="number" id="ordQty" value="1" min="0.1" step="0.1" required></label>
+          <label class="field"><span>السعر الإفرادي (رقم)</span><input type="number" id="ordUnit" value="0" min="0" step="0.01"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>الإجمالي (رقم) *</span><input type="number" id="ordTotal" min="0.01" step="0.01" required></label>
+          <label class="field">
+            <span>العملة</span>
+            <select id="ordCurrency"><option value="USD">دولار ($) — أساسي</option><option value="SYP">ليرة سورية (ل.س)</option></select>
+          </label>
+        </div>
+        <label class="field"><span>تاريخ الطلب (YYYY-MM-DD) *</span><input type="date" id="ordDate" required></label>
+        <div id="errOrder" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary">إضافة الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalPayment" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header"><h3>تسجيل دفعة من الزبون</h3><button class="close-btn" data-close="modalPayment" type="button">×</button></div>
+      <form id="formPayment" class="form-stack" novalidate>
+        <div class="form-row">
+          <label class="field"><span>المبلغ (رقم) *</span><input type="number" id="payAmount" min="0.01" step="0.01" required></label>
+          <label class="field">
+            <span>العملة</span>
+            <select id="payCurrency"><option value="USD">دولار ($) — أساسي</option><option value="SYP">ليرة سورية (ل.س)</option></select>
+          </label>
+        </div>
+        <label class="field"><span>تاريخ الدفعة *</span><input type="date" id="payDate" required></label>
+        <label class="field"><span>ملاحظات</span><input type="text" id="payNotes"></label>
+        <label class="field checkbox-field"><input type="checkbox" id="payAddBudget" checked><span>إضافة تلقائياً لمداخيل الميزانية اليومية</span></label>
+        <div id="errPayment" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary">حفظ الدفعة</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalTx" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header"><h3 id="modalTxTitle">إضافة حركة مالية</h3><button class="close-btn" data-close="modalTx" type="button">×</button></div>
+      <form id="formTx" class="form-stack" novalidate>
+        <input type="hidden" id="txEditId" value="">
+        <div class="form-row">
+          <label class="field"><span>النوع</span><select id="txType"><option value="expense">مصروف</option><option value="income">دخل</option></select></label>
+          <label class="field">
+            <span>التصنيف (أحرف فقط) *</span>
+            <input type="text" id="txCat" list="txCategories" placeholder="شراء خشب / أجور..." required>
+            <datalist id="txCategories">
+              <option value="شراء خشب وألواح">
+              <option value="إكسسوارات وغراء">
+              <option value="أجور عمال">
+              <option value="كهرباء وصيانة">
+              <option value="دفعة زبون">
+              <option value="نثريات">
+            </datalist>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>المبلغ (رقم) *</span><input type="number" id="txAmount" min="0.01" step="0.01" required></label>
+          <label class="field">
+            <span>العملة</span>
+            <select id="txCurrency"><option value="USD">دولار ($) — أساسي</option><option value="SYP">ليرة سورية (ل.س)</option></select>
+          </label>
+        </div>
+        <label class="field"><span>التاريخ *</span><input type="date" id="txDate" required></label>
+        <label class="field"><span>البيان</span><input type="text" id="txDesc"></label>
+        <div id="errTx" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary" id="btnSubmitTx">حفظ الحركة</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

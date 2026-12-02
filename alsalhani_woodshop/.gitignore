@@ -1,0 +1,7 @@
+woodshop.db
+backups/
+dist/
+build/
+__pycache__/
+*.spec
+version.txt
